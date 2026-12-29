@@ -12,4 +12,5 @@ public enum QuotaTheme {
     public static let green = Color(red: 0.2, green: 0.8, blue: 0.4)
     public static let blue = Color(red: 0.35, green: 0.55, blue: 1.0)
     public static let orange = Color(red: 1.0, green: 0.62, blue: 0.25)
+    public static let red = Color(red: 1.0, green: 0.27, blue: 0.23)
 }

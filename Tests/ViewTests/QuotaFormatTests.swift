@@ -41,13 +41,22 @@ import Testing
         #expect(ProviderCatalog.all.map(\.id) == ["glm", "stepfun", "minimax"])
     }
 
-    @Test func menuTitlesAndAccentsMatchTheReferenceDesign() {
+    @Test func menuTitlesMatchTheReferenceDesign() {
         let glm = ProviderCatalog.descriptor(for: "glm")
         let step = ProviderCatalog.descriptor(for: "stepfun")
         let minimax = ProviderCatalog.descriptor(for: "minimax")
         #expect(QuotaFormat.menuTitle(glm) == "GLM Coding Plan")
         #expect(QuotaFormat.menuTitle(step) == "Step Coding Plan")
         #expect(QuotaFormat.menuTitle(minimax) == "MiniMax Coding Plan")
-        #expect(QuotaFormat.accent(step) != QuotaFormat.accent(glm))
+    }
+
+    @Test func barTintFollowsTheConfiguredThresholds() {
+        #expect(QuotaFormat.barTint(remainingPercent: 45, warning: 20, critical: 10) == QuotaTheme.green)
+        #expect(QuotaFormat.barTint(remainingPercent: 20, warning: 20, critical: 10) == QuotaTheme.orange)
+        #expect(QuotaFormat.barTint(remainingPercent: 16, warning: 20, critical: 10) == QuotaTheme.orange)
+        #expect(QuotaFormat.barTint(remainingPercent: 10, warning: 20, critical: 10) == QuotaTheme.red)
+        #expect(QuotaFormat.barTint(remainingPercent: 5, warning: 20, critical: 10) == QuotaTheme.red)
+        #expect(QuotaFormat.barTint(remainingPercent: 0, warning: 20, critical: 10) == QuotaTheme.red)
+        #expect(QuotaFormat.barTint(remainingPercent: nil, warning: 20, critical: 10) == QuotaTheme.textTertiary)
     }
 }

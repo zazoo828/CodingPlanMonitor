@@ -36,11 +36,14 @@ public enum QuotaFormat {
         }
     }
 
-    public static func accent(_ descriptor: ProviderDescriptor) -> Color {
-        switch descriptor.id {
-        case "stepfun": return QuotaTheme.blue
-        default: return QuotaTheme.green
-        }
+    /// Progress bar tint for a remaining quota percentage. Thresholds are
+    /// inclusive: reaching the warning threshold turns orange, reaching the
+    /// critical threshold turns red.
+    public static func barTint(remainingPercent: Double?, warning: Double, critical: Double) -> Color {
+        guard let remainingPercent else { return QuotaTheme.textTertiary }
+        if remainingPercent <= critical { return QuotaTheme.red }
+        if remainingPercent <= warning { return QuotaTheme.orange }
+        return QuotaTheme.green
     }
 
     public static func statusLabel(_ status: QuotaStatus) -> String {

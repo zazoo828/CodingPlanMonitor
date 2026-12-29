@@ -18,7 +18,12 @@ public struct MenuBarView: View {
 
             VStack(alignment: .leading, spacing: 18) {
                 ForEach(ProviderCatalog.all) { descriptor in
-                    ProviderQuotaSection(descriptor: descriptor, quota: state.quotas[descriptor.id])
+                    ProviderQuotaSection(
+                        descriptor: descriptor,
+                        quota: state.quotas[descriptor.id],
+                        warningThreshold: state.settings.lowThresholdPercent,
+                        criticalThreshold: state.settings.criticalThresholdPercent
+                    )
                 }
             }
             .padding(.vertical, 14)
@@ -94,8 +99,8 @@ public struct MenuBarView: View {
 private struct ProviderQuotaSection: View {
     let descriptor: ProviderDescriptor
     let quota: ProviderQuota?
-
-    private var accent: Color { QuotaFormat.accent(descriptor) }
+    let warningThreshold: Double
+    let criticalThreshold: Double
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -113,7 +118,11 @@ private struct ProviderQuotaSection: View {
 
             if let quota, quota.status.isSuccess {
                 ForEach(quota.dimensions) { dimension in
-                    QuotaBarRow(dimension: dimension, accent: accent)
+                    QuotaBarRow(
+                        dimension: dimension,
+                        warningThreshold: warningThreshold,
+                        criticalThreshold: criticalThreshold
+                    )
                 }
             } else {
                 Text(quota?.message ?? "尚未获取额度")
@@ -126,7 +135,8 @@ private struct ProviderQuotaSection: View {
 
 private struct QuotaBarRow: View {
     let dimension: QuotaDimension
-    let accent: Color
+    let warningThreshold: Double
+    let criticalThreshold: Double
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -144,7 +154,11 @@ private struct QuotaBarRow: View {
                 ZStack(alignment: .leading) {
                     Capsule().fill(QuotaTheme.border)
                     Capsule()
-                        .fill(accent)
+                        .fill(QuotaFormat.barTint(
+                            remainingPercent: dimension.bestRemainingPercent,
+                            warning: warningThreshold,
+                            critical: criticalThreshold
+                        ))
                         .frame(width: proxy.size.width * Self.fraction(dimension.remainingPercent))
                 }
             }
