@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_at_ms": 1767196800000,
+  "scope": "personal_account",
+  "account": { "id": "<REDACTED>" },
+  "plan": {
+    "state": "known",
+    "family": "token",
+    "name": "Token-Plus-月付-官方原价",
+    "subscription": { "id": "<REDACTED>", "expires_at_ms": 1769875200000 }
+  },
+  "quota": {
+    "state": "known",
+    "allowed": true,
+    "reason": null,
+    "windows": [],
+    "credit_buckets": [
+      {
+        "type": "subscription",
+        "total": "1600000000",
+        "remaining": "983000000",
+        "used_percent": 38.5625,
+        "resets_at_ms": null,
+        "expires_at_ms": 1769875200000
+      }
+    ]
+  }
+}

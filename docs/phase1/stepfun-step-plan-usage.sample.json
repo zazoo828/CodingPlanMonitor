@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_at_ms": 1798259826910,
+  "scope": "personal_account",
+  "account": { "id": "<REDACTED>" },
+  "plan": {
+    "state": "known",
+    "family": "token",
+    "name": "Token-Max-月付",
+    "subscription": { "id": "<REDACTED>", "expires_at_ms": 1800179139000 }
+  },
+  "quota": {
+    "state": "known",
+    "allowed": true,
+    "reason": null,
+    "windows": [],
+    "credit_buckets": [
+      {
+        "type": "subscription",
+        "total": "20000000000",
+        "remaining": "15454210043",
+        "used_percent": 22.728949785,
+        "resets_at_ms": null,
+        "expires_at_ms": 1800179139000
+      }
+    ]
+  }
+}
